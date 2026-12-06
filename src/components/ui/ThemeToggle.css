@@ -1,0 +1,28 @@
+.mode{
+  width:2.5rem;
+  height:2.5rem;
+  border-radius:50%;
+  border:0;
+  background:var(--tint);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.mode svg{
+  width:1.2rem;
+  height:1.2rem;
+}
+
+.mode .sun{
+  display:none;
+}
+
+:root[data-theme="dark"] .mode .sun{
+  display:block;
+}
+
+:root[data-theme="dark"] .mode .moon{
+  display:none;
+}

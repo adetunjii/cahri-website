@@ -1,0 +1,33 @@
+.dot{
+  flex:none;
+  width:.7rem;
+  height:.7rem;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 0 2px var(--navy);
+  animation:pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--navy),0 0 0 0 rgba(115,52,154,.5)}100%{box-shadow:0 0 0 2px var(--navy),0 0 0 .8rem rgba(115,52,154,0)}}
+
+@keyframes rise{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
+
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+@keyframes shimmer{to{background-position:200% 0}}
+
+@keyframes spin{from{transform:rotate(-12deg)}to{transform:rotate(348deg)}}
+
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@keyframes ripple{from{transform:scale(0);opacity:.8}to{transform:scale(1);opacity:0}}
+
+@keyframes skel{to{background-position:-200% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  .dot{
+    animation:none;
+  }
+}

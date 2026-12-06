@@ -1,0 +1,30 @@
+.partner{
+  background:var(--tint);
+  border-radius:28px;
+  margin-bottom:clamp(2rem,5vw,4rem);
+  padding:clamp(2rem,5vw,3.5rem);
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.partner h2{
+  font-size:clamp(1.7rem,3.4vw,2.5rem);
+  max-width:20ch;
+}
+
+.partner p{
+  margin:.6rem 0 0;
+  color:var(--mute);
+  max-width:30rem;
+}
+
+.pc{
+  flex:1 1 28rem;
+}
+
+.pc p{
+  max-width:36rem;
+}

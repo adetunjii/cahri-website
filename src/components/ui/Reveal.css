@@ -1,0 +1,15 @@
+[data-r]{
+  transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.js [data-r]:not(.in){
+  opacity:0;
+  transform:translateY(22px);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-r]:not(.in){
+    opacity:1!important;
+    transform:none!important;
+  }
+}

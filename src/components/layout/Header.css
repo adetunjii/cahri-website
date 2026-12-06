@@ -1,0 +1,43 @@
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding-block:1rem;
+}
+
+.logo{
+  display:block;
+  line-height:0;
+  background:#fff;
+  border-radius:10px;
+}
+
+.logo img{
+  height:58px;
+  width:auto;
+}
+
+nav ul{
+  display:flex;
+  align-items:center;
+  gap:clamp(1.25rem,3.5vw,2.75rem);
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+nav ul a{
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav ul a:not(.btn):hover{
+  color:var(--purple);
+}
+
+@media (max-width:860px){
+  nav ul li.lnk{
+    display:none;
+  }
+}

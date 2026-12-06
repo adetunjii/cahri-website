@@ -1,0 +1,123 @@
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(2rem,5vw,5rem);
+  align-items:center;
+  padding-block:clamp(2rem,6vw,5rem) clamp(3rem,8vw,6rem);
+}
+
+h1{
+  font:600 clamp(2.7rem,6.4vw,5.4rem)/1 var(--display);
+  letter-spacing:-.035em;
+  margin:0 0 1.6rem;
+  text-wrap:balance;
+}
+
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--purple),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lede{
+  color:var(--mute);
+  max-width:30rem;
+  margin:0 0 2.2rem;
+  font-size:1.15rem;
+}
+
+.cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.9rem;
+}
+
+.w{
+  display:inline-block;
+  animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay:calc(var(--i)*80ms);
+}
+
+h1 em{
+  background:none;
+  color:inherit;
+}
+
+.w.g{
+  background:linear-gradient(100deg,var(--purple),var(--violet),#B07CF0,var(--violet),var(--purple));
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards,shimmer 6s linear infinite;
+  animation-delay:calc(var(--i)*80ms),0s;
+}
+
+.lede{
+  animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) backwards;
+}
+
+.cta{
+  animation:rise .8s .65s cubic-bezier(.2,.7,.2,1) backwards;
+}
+
+.where{
+  margin-top:3rem;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.7rem;
+}
+
+.where>span{
+  font-weight:600;
+  margin-right:.6rem;
+}
+
+.where ul{
+  display:contents;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.where li{
+  list-style:none;
+  padding:.45rem 1rem;
+  border-radius:999px;
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  font-weight:500;
+}
+
+.who{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  list-style:none;
+  padding:0;
+  margin:1.5rem 0 0;
+}
+
+.who a{
+  display:inline-block;
+  padding:.45rem 1rem;
+  border-radius:999px;
+  background:var(--bg);
+  text-decoration:none;
+  font-weight:500;
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:background .25s,color .25s;
+}
+
+.who a:hover,.who a:focus-visible{
+  background:var(--lime);
+  color:var(--navy);
+}
+
+@media (max-width:860px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+}
