@@ -28,3 +28,28 @@
 .pc p{
   max-width:36rem;
 }
+
+.who{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  list-style:none;
+  padding:0;
+  margin:1.5rem 0 0;
+}
+
+.who a{
+  display:inline-block;
+  padding:.45rem 1rem;
+  border-radius:999px;
+  background:var(--bg);
+  text-decoration:none;
+  font-weight:500;
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:background .25s,color .25s;
+}
+
+.who a:hover,.who a:focus-visible{
+  background:var(--lime);
+  color:var(--navy);
+}

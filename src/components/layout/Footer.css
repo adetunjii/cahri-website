@@ -64,6 +64,9 @@ footer{
 }
 
 @media (max-width:860px){
+  .f-top{
+    grid-template-columns:1fr;
+  }
   .f-cols{
     grid-template-columns:1fr 1fr;
   }

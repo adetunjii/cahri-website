@@ -1,22 +1,68 @@
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { navLinks } from '@/data/content';
+import { cx } from '@/utils/cx';
 import logo from '@/assets/logo.png';
 import './Header.css';
 
+const DESKTOP = '(min-width: 861px)';
+
 export function Header() {
+  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const close = () => setOpen(false);
+
+  // While the menu is open: Escape or a tap outside closes it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onPointer = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open]);
+
+  // Growing back to desktop width closes it too.
+  useEffect(() => {
+    const mq = matchMedia(DESKTOP);
+    const onChange = () => { if (mq.matches) setOpen(false); };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
-    <nav aria-label="Main">
-      <a className="logo" href="#" aria-label="CAHRI home">
+    <nav ref={navRef} aria-label="Main" className={cx(open && 'open')}>
+      <a className="logo" href="#" aria-label="CAHRI home" onClick={close}>
         <img src={logo} alt="CAHRI" />
       </a>
-      <ul>
+
+      <ul id="primary-menu" className="links">
         {navLinks.map((l) => (
-          <li key={l.href} className="lnk"><a href={l.href}>{l.label}</a></li>
+          <li key={l.href}><a href={l.href} onClick={close}>{l.label}</a></li>
         ))}
-        <li><ThemeToggle /></li>
-        <li><Button href="#partner">Partner with us</Button></li>
+        <li className="menu-cta"><Button href="#partner" onClick={close}>Partner with us</Button></li>
       </ul>
+
+      <div className="actions">
+        <ThemeToggle />
+        <Button className="nav-cta" href="#partner">Partner with us</Button>
+        <button
+          type="button"
+          className="burger"
+          aria-expanded={open}
+          aria-controls="primary-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span /><span /><span />
+        </button>
+      </div>
     </nav>
   );
 }
