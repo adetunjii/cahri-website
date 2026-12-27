@@ -1,6 +1,6 @@
 # CAHRI web
 
-React 18 + TypeScript + Vite. Run `npm install`, then `npm run dev`. `npm run build` type-checks and builds.
+React 18 + TypeScript + Vite. Run `bun install`, then `bun dev`. `bun run build` type-checks and builds.
 
 ## Structure
 
