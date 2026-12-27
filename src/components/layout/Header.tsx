@@ -38,20 +38,20 @@ export function Header() {
 
   return (
     <nav ref={navRef} aria-label="Main" className={cx(open && 'open')}>
-      <a className="logo" href="#" aria-label="CAHRI home" onClick={close}>
+      <a className="logo" href="/" aria-label="CAHRI home" onClick={close}>
         <img src={logo} alt="CAHRI" />
       </a>
 
       <ul id="primary-menu" className="links">
         {navLinks.map((l) => (
-          <li key={l.href}><a href={l.href} onClick={close}>{l.label}</a></li>
+          <li key={l.href}><a href={l.href} aria-current={window.location.pathname.replace(/\/$/, '') === l.href.replace(/\/$/, '') ? 'page' : undefined} onClick={close}>{l.label}</a></li>
         ))}
-        <li className="menu-cta"><Button href="#partner" onClick={close}>Partner with us</Button></li>
+        <li className="menu-cta"><Button href="/partner/" onClick={close}>Partner with us</Button></li>
       </ul>
 
       <div className="actions">
         <ThemeToggle />
-        <Button className="nav-cta" href="#partner">Partner with us</Button>
+        <Button className="nav-cta" href="/partner/">Partner with us</Button>
         <button
           type="button"
           className="burger"

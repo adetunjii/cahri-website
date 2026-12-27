@@ -26,6 +26,7 @@ export type StepStatus = 'complete' | 'active' | 'upcoming';
 export interface ResearchStep {
   title: string;
   summary: string;
+  detail: string;
   status: StepStatus;
 }
 

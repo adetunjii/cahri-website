@@ -18,11 +18,11 @@ export function Footer() {
       <div className="f-bot">
         <span>© {new Date().getFullYear()} CAHRI</span>
         <span>{footer.location}</span>
-        <span>
+        {footer.socials.length > 0 && <span>
           {footer.socials.map((s, i) => (
             <span key={s.label}>{i > 0 && ' \u00a0 '}<a href={s.href}>{s.label}</a></span>
           ))}
-        </span>
+        </span>}
       </div>
     </footer>
   );

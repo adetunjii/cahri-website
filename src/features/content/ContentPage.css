@@ -1,0 +1,10 @@
+/* Article pages use the existing CAHRI design tokens. Homepage styles are unchanged. */
+.content-page { min-height: 55vh; }
+.content-page h1 { font: 600 clamp(2.5rem, 6vw, 4.5rem)/1.03 var(--display); letter-spacing: -.03em; max-width: 22ch; margin: 1.25rem 0; }
+.content-page .content-home { display: inline-flex; align-items: center; min-height: 44px; }
+.content-page p { max-width: 65ch; margin: .75rem 0 0; overflow-wrap: anywhere; }
+.content-page .content-lede { font-size: 1.2rem; }
+.content-page section { margin-top: 2.5rem; }
+.content-page section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; max-width: 36ch; }
+.content-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+.content-actions .btn { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

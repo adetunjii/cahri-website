@@ -19,14 +19,7 @@ export const ResearchStepPanel = forwardRef<HTMLElement, Props>(function Researc
       </div>
       <h3>{step.title}</h3>
       <p>{step.summary}</p>
-      {/* Placeholder: replace with the real content for this step. */}
-      <div className="ph" aria-label="Placeholder content">
-        <small>Placeholder: content for this step goes here.</small>
-        <div className="sk blk" />
-        <div className="sk" />
-        <div className="sk" />
-        <div className="sk" />
-      </div>
+      <p>{step.detail}</p>
     </article>
   );
 });
