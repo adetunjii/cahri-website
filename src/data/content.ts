@@ -1,4 +1,4 @@
-import type { Area, Fact, FooterColumn, LinkItem, ResearchStep, Stat, StepStatus } from '@/types';
+import type { Area, Fact, FooterColumn, LinkItem, ResearchStep, StepStatus } from '@/types';
 
 const site = (path: string) => '/' + path.replace(/([#?]|$)/, '/$1');
 
@@ -6,6 +6,8 @@ export const navLinks: LinkItem[] = [
   { label: 'About', href: site('about') },
   { label: 'Our work', href: site('our-work') },
   { label: 'Research', href: site('research') },
+  { label: 'Projects', href: site('research-and-projects') },
+  { label: 'Learning', href: site('learning-and-opportunities') },
   { label: 'Contact', href: site('contact') },
 ];
 
@@ -18,11 +20,11 @@ export const hero = {
 export const intro = {
   title: 'Evidence that can inform action',
   body: 'Health research is most useful when it addresses the questions facing communities, practitioners and decision-makers. Our purpose is to strengthen that connection: asking relevant questions, producing credible evidence and making findings easier to understand and use.',
-  stats: [
-    { label: 'connected areas of work', value: 4 },
-    { label: 'research review in progress', value: 1 },
-    { label: 'our region of focus', value: 'Africa' },
-  ] satisfies Stat[],
+  pathways: [
+    { label: 'Research priorities', href: site('research'), description: 'Infectious diseases, long-term conditions and healthy ageing.' },
+    { label: 'Research and projects', href: site('research-and-projects'), description: 'Explore ongoing and proposed studies in our research portfolio.' },
+    { label: 'Learning and opportunities', href: site('learning-and-opportunities'), description: 'Explore research participation, mentorship and future training.' },
+  ] satisfies (LinkItem & { description: string })[],
 };
 
 export const areas: Area[] = [
@@ -34,25 +36,42 @@ export const areas: Area[] = [
 export const areaHref = (a: Area) => site(`our-work#${a.slug}`);
 export const ourWorkHref = site('our-work');
 
+export const amrReviewStatus = 'Data extraction underway';
+
 export const research = {
   title: 'Our research is taking shape',
-  topic: 'Antimicrobial resistance',
+  topic: 'Antimicrobial resistance in Africa: An umbrella review',
   summary:
-    'Our early work includes a review of evidence on interventions addressing antimicrobial resistance. The team has begun screening the literature, with a focus on evidence that can inform antimicrobial stewardship and practice.',
+    'Our umbrella review examines existing evidence on interventions addressing antimicrobial resistance in Africa. Literature screening is complete and the team is extracting information from eligible reviews to inform antimicrobial stewardship, policy and practice.',
   facts: [
     { label: 'Focus', value: 'Interventions addressing antimicrobial resistance' },
     { label: 'Approach', value: 'Review of evidence from existing reviews' },
-    { label: 'Status', value: 'Literature screening underway' },
+    { label: 'Status', value: amrReviewStatus },
     { label: 'Aim', value: 'Evidence that can inform stewardship and practice' },
   ] satisfies Fact[],
   steps: [
     { title: 'Protocol', summary: 'Questions and methods agreed.', detail: 'The review question, eligible review designs and methods for searching, assessing and summarising the evidence were defined before screening.', status: 'complete' },
     { title: 'Search', summary: 'Databases searched for existing reviews.', detail: 'We searched multiple databases for existing reviews of interventions addressing antimicrobial resistance and brought the records together for screening.', status: 'complete' },
-    { title: 'Screening', summary: 'Reviewers check each record against our eligibility criteria.', detail: 'Titles and abstracts are assessed first. Potentially relevant reviews are then assessed in full text before an inclusion decision is made.', status: 'active' },
-    { title: 'Extraction', summary: 'Information will be extracted from eligible reviews.', detail: 'The team will record the interventions, settings, outcomes and limitations of included reviews and assess their methodological quality.', status: 'upcoming' },
+    { title: 'Screening', summary: 'Records screened against eligibility criteria.', detail: 'Titles, abstracts and potentially eligible full texts were assessed against the review eligibility criteria.', status: 'complete' },
+    { title: 'Extraction', summary: 'Information is being extracted from eligible reviews.', detail: 'The team is recording the interventions, settings, outcomes and limitations of included reviews. Methodological quality assessment will support interpretation of the evidence.', status: 'active' },
     { title: 'Report', summary: 'Findings will be synthesised and shared.', detail: 'We plan to summarise the evidence, explain its limitations and identify research gaps and implications for policy and practice.', status: 'upcoming' },
   ] satisfies ResearchStep[],
 };
+
+export const additionalResearchProjects = [
+  {
+    id: 'nitamsi',
+    title: 'Nigeria Tertiary Antimicrobial Stewardship Mapping Initiative (NiTAMSI)',
+    status: 'Proposed national study',
+    summary: 'A planned mixed-methods assessment of antimicrobial stewardship structures, activities, implementation maturity and priority gaps in tertiary healthcare institutions across Nigeria.',
+  },
+  {
+    id: 'undergraduate-prescribing',
+    title: 'Outpatient prescribing and antibiotic utilisation in Ibadan',
+    status: 'Proposed undergraduate research',
+    summary: 'A retrospective study of prescribing practices before, during and after COVID-19, using WHO prescribing indicators and the Access, Watch and Reserve (AWaRe) classification.',
+  },
+] as const;
 
 export const statusLabel: Record<StepStatus, string> = {
   complete: 'Complete',
@@ -72,18 +91,19 @@ export const footer = {
   blurb: 'CAHRI is an African-led health research organisation connecting evidence, research capacity and health-system decision-making.',
   location: 'Nigeria',
   columns: [
-    { title: 'Quick links', links: [
-      { label: 'About', href: site('about') }, { label: 'Our work', href: site('our-work') },
-      { label: 'Research', href: site('research') }, { label: 'Insights', href: site('insights') },
-      { label: 'Contact', href: site('contact') }, { label: 'Privacy information', href: site('privacy-notice') },
-    ] },
-    { title: 'Explore', links: [
-      { label: 'Learning and opportunities', href: site('learning-and-opportunities') },
-      { label: 'Research and projects', href: site('research-and-projects') },
+    { title: 'CAHRI', links: [
+      { label: 'About us', href: site('about') },
+      { label: 'Our work', href: site('our-work') },
       { label: 'Partner with us', href: site('partner') },
     ] },
-    { title: 'Get in touch', links: [
-      { label: 'Contact', href: site('contact') },
+    { title: 'Research and learning', links: [
+      { label: 'Research priorities', href: site('research') },
+      { label: 'Research and projects', href: site('research-and-projects') },
+      { label: 'Learning and opportunities', href: site('learning-and-opportunities') },
+      { label: 'Insights', href: site('insights') },
+    ] },
+    { title: 'Contact', links: [
+      { label: 'Contact us', href: site('contact') },
       { label: 'cahri.research@gmail.com', href: 'mailto:cahri.research@gmail.com' },
     ] },
   ] satisfies FooterColumn[],

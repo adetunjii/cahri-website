@@ -6,17 +6,26 @@ import { cx } from '@/utils/cx';
 import logo from '@/assets/logo.png';
 import './Header.css';
 
-const DESKTOP = '(min-width: 861px)';
+const DESKTOP = '(min-width: 1051px)';
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const currentPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
+  const currentPage = (href: string) => currentPath === href.replace(/\/$/, '') ? 'page' as const : undefined;
   const close = () => setOpen(false);
 
   // While the menu is open: Escape or a tap outside closes it.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    navRef.current?.querySelector<HTMLAnchorElement>('#primary-menu a')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     const onPointer = (e: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
     };
@@ -37,23 +46,24 @@ export function Header() {
   }, []);
 
   return (
-    <nav ref={navRef} aria-label="Main" className={cx(open && 'open')}>
+    <nav ref={navRef} aria-label="Main" className={cx('site-header', open && 'open')}>
       <a className="logo" href="/" aria-label="CAHRI home" onClick={close}>
         <img src={logo} alt="CAHRI" />
       </a>
 
       <ul id="primary-menu" className="links">
         {navLinks.map((l) => (
-          <li key={l.href}><a href={l.href} aria-current={window.location.pathname.replace(/\/$/, '') === l.href.replace(/\/$/, '') ? 'page' : undefined} onClick={close}>{l.label}</a></li>
+          <li key={l.href}><a href={l.href} aria-current={currentPage(l.href)} onClick={close}>{l.label}</a></li>
         ))}
-        <li className="menu-cta"><Button href="/partner/" onClick={close}>Partner with us</Button></li>
+        <li className="menu-cta"><Button href="/partner/" aria-current={currentPage('/partner/')} onClick={close}>Partner with us</Button></li>
       </ul>
 
       <div className="actions">
         <ThemeToggle />
-        <Button className="nav-cta" href="/partner/">Partner with us</Button>
+        <Button className="nav-cta" href="/partner/" aria-current={currentPage('/partner/')}>Partner with us</Button>
         <button
           type="button"
+          ref={menuButtonRef}
           className="burger"
           aria-expanded={open}
           aria-controls="primary-menu"
