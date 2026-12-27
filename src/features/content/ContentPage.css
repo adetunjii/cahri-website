@@ -107,26 +107,40 @@
 
 
 /* Long institutional articles: clear section labels and a readable text column. */
-.content-page:is([data-page="our-work"], [data-page="research"]) > section {
+.content-page:is([data-page="our-work"], [data-page="research"], [data-page="partner"]) > section {
   border-top: 1px solid var(--line);
   padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
   margin-top: clamp(2rem, 4vw, 3rem);
 }
-.content-page:is([data-page="our-work"], [data-page="research"]) > section > h2 {
+.content-page:is([data-page="our-work"], [data-page="research"], [data-page="partner"]) > section > h2 {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   overflow-wrap: break-word;
 }
-.content-page:is([data-page="our-work"], [data-page="research"]) .content-section-body {
+.content-page:is([data-page="our-work"], [data-page="research"], [data-page="partner"]) .content-section-body {
   min-width: 0;
 }
 @media (min-width: 900px) {
-  .content-page:is([data-page="our-work"], [data-page="research"]) > section {
+  .content-page:is([data-page="our-work"], [data-page="research"], [data-page="partner"]) > section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
     align-items: start;
     gap: clamp(2rem, 4vw, 3.5rem);
   }
-  .content-page:is([data-page="our-work"], [data-page="research"]) .content-section-body > :first-child {
+  .content-page:is([data-page="our-work"], [data-page="research"], [data-page="partner"]) .content-section-body > :first-child {
     margin-top: 0;
   }
+}
+
+/* Give named research projects a distinct institutional heading treatment. */
+.content-page[data-page="research-and-projects"] > :is(#amr-review, #nitamsi, #undergraduate-prescribing) > h2 {
+  max-width: none;
+  padding: clamp(1.05rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 1.75rem);
+  background: var(--tint);
+  border-inline-start: 4px solid var(--accent);
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+
+.content-page[data-page="research-and-projects"] > :is(#amr-review, #nitamsi, #undergraduate-prescribing) {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }

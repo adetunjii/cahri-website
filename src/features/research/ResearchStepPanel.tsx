@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import { statusLabel } from '@/data/content';
 import { cx } from '@/utils/cx';
 import type { ResearchStep } from '@/types';
@@ -6,20 +5,25 @@ import type { ResearchStep } from '@/types';
 interface Props {
   step: ResearchStep;
   index: number;
-  total: number;
-  active: boolean;
 }
 
-export const ResearchStepPanel = forwardRef<HTMLElement, Props>(function ResearchStepPanel({ step, index, total, active }, ref) {
+export function ResearchStepPanel({ step, index }: Props) {
   return (
-    <article ref={ref} className={cx('step', active && 'active')} id={`step-${index + 1}`}>
-      <div className="meta">
-        <span>Step {index + 1} of {total}</span>
-        <span className={cx('status', step.status === 'active' && 'now')}>{statusLabel[step.status]}</span>
+    <li
+      className={cx('research-step', step.status === 'active' && 'research-step-current')}
+      id={`step-${index + 1}`}
+      aria-current={step.status === 'active' ? 'step' : undefined}
+    >
+      <span className="research-step-marker" aria-hidden="true">
+        {step.status === 'complete' ? '✓' : index + 1}
+      </span>
+      <div className="research-step-copy">
+        <div className="research-step-heading">
+          <h4>{step.title}</h4>
+          <span className="research-step-status">{statusLabel[step.status]}</span>
+        </div>
+        <p>{step.detail}</p>
       </div>
-      <h3>{step.title}</h3>
-      <p>{step.summary}</p>
-      <p>{step.detail}</p>
-    </article>
+    </li>
   );
-});
+}

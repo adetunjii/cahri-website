@@ -1,4 +1,5 @@
 import type { LinkItem } from '@/types';
+import { additionalResearchProjects, amrReviewStatus } from './content';
 
 export interface ContentSection {
   heading: string;
@@ -215,7 +216,7 @@ export const pages: Record<string, ContentPage> = {
         details: [
           { label: 'Research theme', text: 'Infectious diseases, antimicrobial resistance and medicines security.' },
           { label: 'Study design', text: 'Umbrella review of existing research reviews.' },
-          { label: 'Project status', text: 'Literature screening underway.' },
+          { label: 'Project status', text: amrReviewStatus + '.' },
         ],
         paragraphs: [
           'Antimicrobial resistance presents a significant challenge to health systems across Africa. Although a growing body of research examines interventions addressing antimicrobial resistance, the available evidence is distributed across different settings, populations and intervention approaches.',
@@ -237,8 +238,8 @@ export const pages: Record<string, ContentPage> = {
         heading: 'Research progress',
         paragraphs: [
           'The review question and eligibility criteria have been developed, and literature searches have been conducted across multiple bibliographic databases.',
-          'The research team is progressing through the screening of identified records against the review eligibility criteria.',
-          'Subsequent stages will include data extraction, methodological quality assessment, evidence synthesis and interpretation of findings.',
+          'Literature screening has been completed and the research team is extracting information from eligible reviews.',
+          'Methodological quality assessment, evidence synthesis and interpretation will inform the final findings and recommendations.',
         ],
       },
       {
@@ -247,6 +248,34 @@ export const pages: Record<string, ContentPage> = {
           { text: 'A scientific manuscript reporting the findings of the umbrella review.' },
           { text: 'A synthesis of evidence gaps and priorities for future antimicrobial resistance research in Africa.' },
           { text: 'Accessible research summaries and policy-relevant outputs for healthcare professionals, researchers and decision-makers.' },
+        ],
+      },
+      {
+        heading: additionalResearchProjects[0].title,
+        id: additionalResearchProjects[0].id,
+        details: [
+          { label: 'Research theme', text: 'Infectious diseases, antimicrobial resistance and medicines security.' },
+          { label: 'Study design', text: 'Proposed national cross-sectional, mixed-methods facility assessment.' },
+          { label: 'Project status', text: additionalResearchProjects[0].status + '.' },
+        ],
+        paragraphs: [
+          'NiTAMSI is a proposed national initiative to map antimicrobial stewardship structures, activities and implementation gaps within Nigerian tertiary healthcare institutions. The intended geographic scope covers all six geopolitical zones.',
+          'The study aims to establish a national baseline of stewardship capacity and practice, examine barriers and facilitators to implementation, and identify priorities for strengthening stewardship programmes. The proposed approach includes facility-level assessment and qualitative enquiry, subject to protocol development and appropriate approvals.',
+          'The intended outputs include a national report, scientific publications and policy-relevant recommendations, with confidential feedback to participating institutions where appropriate.',
+        ],
+      },
+      {
+        heading: 'Outpatient prescribing practices and antibiotic utilisation before, during and after COVID-19 in Ibadan',
+        id: additionalResearchProjects[1].id,
+        details: [
+          { label: 'Research theme', text: 'Medicines utilisation and antimicrobial stewardship.' },
+          { label: 'Study design', text: 'Proposed retrospective, repeated cross-sectional study.' },
+          { label: 'Project status', text: additionalResearchProjects[1].status + '.' },
+        ],
+        paragraphs: [
+          'This undergraduate research project proposes to examine outpatient prescribing practices and antibiotic utilisation in Ibadan, Nigeria, across periods before, during and after the COVID-19 pandemic.',
+          'The study will use existing prescription records to assess WHO core prescribing indicators, antibiotic use by Access, Watch and Reserve (AWaRe) category, and alignment with the Nigerian Essential Medicines List.',
+          'The project aims to develop practical skills in drug utilisation research and generate locally relevant evidence to support rational prescribing. Feasibility, the final protocol and appropriate ethics and facility approvals will be established before data collection.',
         ],
       },
       {

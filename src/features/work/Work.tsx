@@ -1,24 +1,28 @@
-import { Button } from '@/components/ui/Button';
-import { Reveal } from '@/components/ui/Reveal';
 import { areaHref, areas, ourWorkHref } from '@/data/content';
 import './Work.css';
 
 export function Work() {
   return (
     <section className="sec work" id="work" aria-labelledby="wk">
-      <div className="head2">
+      <div className="work-heading">
         <h2 id="wk">Our areas of work</h2>
-        <Button href={ourWorkHref} variant="ghost">Discover our approach</Button>
+        <a className="work-overview-link" href={ourWorkHref}>
+          Discover our approach <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <div className="tiles">
-        {areas.map((a) => (
-          <Reveal as="a" key={a.slug} className="tile" href={areaHref(a)}>
-            <h3>{a.title}</h3>
-            <p>{a.description}</p>
-            <span className="more">Learn more <i aria-hidden="true">↗</i></span>
-          </Reveal>
+      <ul className="work-areas" role="list">
+        {areas.map(area => (
+          <li key={area.slug}>
+            <a className="work-area" href={areaHref(area)}>
+              <div className="work-area-copy">
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+              </div>
+              <span className="work-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

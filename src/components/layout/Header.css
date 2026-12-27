@@ -1,4 +1,4 @@
-nav {
+.site-header {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 30;
@@ -15,15 +15,18 @@ nav {
 .links {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  gap: clamp(.85rem, 1.65vw, 1.4rem);
   list-style: none;
-  margin: 0 clamp(1.25rem, 3.5vw, 2.75rem) 0 auto;
+  margin: 0 .3rem 0 auto;
   padding: 0;
 }
-.links a:not(.btn) { text-decoration: none; font-weight: 500; }
+.links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.links a[aria-current="page"]:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
 .links a:not(.btn):hover { color: var(--accent); }
 
-.actions { display: flex; align-items: center; gap: .75rem; }
+.actions { display: flex; align-items: center; gap: .65rem; flex: none; }
+.site-header .mode, .site-header .burger { width: 44px; height: 44px; }
+.site-header .nav-cta { white-space: nowrap; }
 .menu-cta, .burger { display: none; }
 
 .burger {
@@ -54,8 +57,8 @@ nav {
 .open .burger span:nth-child(2) { opacity: 0; }
 .open .burger span:nth-child(3) { transform: rotate(-45deg); }
 
-@media (max-width: 860px) {
-  nav { justify-content: space-between; }
+@media (max-width: 1050px) {
+  .site-header { justify-content: space-between; }
   .logo img { height: 48px; }
   .nav-cta { display: none; }
   .burger { display: block; }
@@ -72,8 +75,10 @@ nav {
     padding: .75rem;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: 0 24px 48px -24px rgba(26, 33, 80, .45);
+    border-radius: 4px;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    box-shadow: 0 12px 25px -18px rgba(26, 33, 80, .35);
     opacity: 0;
     transform: translateY(-8px);
     visibility: hidden; /* keeps closed links out of the tab order */
@@ -84,8 +89,8 @@ nav {
   .links li > a:not(.btn) {
     display: block;
     padding: .9rem 1rem;
-    border-radius: 12px;
-    font: 600 1.25rem var(--display);
+    border-radius: 4px;
+    font: 600 1.15rem var(--display);
   }
   .links li > a:not(.btn):hover { background: var(--tint); }
   .menu-cta { display: block; margin-top: .5rem; }
