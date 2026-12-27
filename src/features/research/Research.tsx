@@ -20,7 +20,7 @@ export function Research() {
         <aside className="rs-side">
           <span className="tag"><i className="dot" />Research in progress</span>
           <h3 id="amr">{topic}</h3>
-          <p>{summary}</p>
+          <p>{summary} <a href="/research-and-projects/">View project details</a>.</p>
           <ResearchRail steps={steps} active={active} />
         </aside>
         <div className="rs-steps">

@@ -21,4 +21,6 @@ src/
 
 - `petri-dish/bacteria.ts` is the canvas simulation (plain TypeScript, no React); `PetriDish.tsx` wires it to pointer events and the animation loop.
 - Colours and light/dark values live in `styles/tokens.css`. The theme follows the system until the visitor uses the toggle.
-- To fill the research steps, replace the placeholder block in `features/research/ResearchStepPanel.tsx` and add a content field to `ResearchStep` in `types.ts`.
+- Edit the homepage text, links and research tracker (including each step's summary, detail and status) in `src/data/content.ts`.
+- Edit standalone page copy in `src/data/pages.ts`. Each route has an HTML entry point listed in `vite.config.ts` so the production build emits its own directory index.
+- The contact page uses email links; no enquiry form backend is configured. Confirm the institution's privacy practices before approving a comprehensive privacy notice. Add social links, public office address, publications and opportunity details only when verified.

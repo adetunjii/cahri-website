@@ -6,7 +6,17 @@ import { Work } from '@/features/work/Work';
 import { Research } from '@/features/research/Research';
 import { Partner } from '@/features/partner/Partner';
 
+import { ContentPage } from '@/features/content/ContentPage';
+
 export default function App() {
+  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
+  if (slug && slug !== 'index.html') return (
+    <div className="wrap">
+      <Header />
+      <ContentPage slug={slug} />
+      <Footer />
+    </div>
+  );
   return (
     <div className="wrap">
       <Header />

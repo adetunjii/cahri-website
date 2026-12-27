@@ -16,7 +16,7 @@ export function Intro() {
         </Reveal>
       </div>
       <Reveal className="where">
-        <span>Where we work</span>
+        <span>How we work</span>
         <ul>{areas.map((a) => <li key={a.slug}>{a.title}</li>)}</ul>
       </Reveal>
     </section>

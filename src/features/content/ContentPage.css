@@ -1,0 +1,132 @@
+/* Article pages use the existing CAHRI design tokens. Homepage styles are unchanged. */
+.content-page { min-height: 55vh; }
+.content-page h1 { font: 600 clamp(2.5rem, 6vw, 4.5rem)/1.03 var(--display); letter-spacing: -.03em; max-width: 22ch; margin: 1.25rem 0; }
+.content-page .content-home { display: inline-flex; align-items: center; min-height: 44px; }
+.content-page p { max-width: 65ch; margin: .75rem 0 0; overflow-wrap: anywhere; }
+.content-page .content-lede { font-size: 1.2rem; }
+.content-page section { margin-top: 2.5rem; }
+.content-page section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; max-width: 36ch; }
+.content-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+.content-actions .btn { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+
+/* Accessible lists, using the existing palette and typefaces. */
+.content-list {
+  max-width: 65ch;
+  margin: 1rem 0 0;
+  padding-inline-start: 1.5rem;
+  list-style: disc outside;
+}
+.content-list li {
+  padding-inline-start: .35rem;
+  overflow-wrap: anywhere;
+}
+.content-list li + li { margin-top: .65rem; }
+.content-list li::marker { color: var(--accent); }
+.content-list strong { font-weight: 600; }
+
+.content-page[data-page="about"] section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+
+.content-details {
+  max-width: 65ch;
+  margin: 1.25rem 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+}
+.content-details > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.6fr);
+  gap: .5rem 1.25rem;
+  padding-block: .75rem;
+}
+.content-details > div + div { border-top: 1px solid var(--line); }
+.content-details dt { font-weight: 600; }
+.content-details dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .content-details > div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+
+/* About: a restrained editorial layout using the existing theme tokens. */
+.content-page[data-page="about"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.content-page[data-page="about"] > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.content-page[data-page="about"] > .content-home {
+  justify-self: start;
+}
+.content-page[data-page="about"] > :is(#vision, #mission) {
+  grid-column: auto;
+  background: var(--tint);
+  border-block: 1px solid var(--line);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.content-page[data-page="about"] > #mission {
+  border-inline-start: 1px solid var(--line);
+}
+.content-page[data-page="about"] > :is(#vision, #mission) h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+.content-page[data-page="about"] > #values .content-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 4vw, 3rem);
+  max-width: none;
+}
+.content-page[data-page="about"] > #values .content-list li {
+  margin: 0;
+  padding-block-end: .25rem;
+}
+.content-page[data-page="about"] > #values .content-list strong {
+  display: block;
+  margin-bottom: .15rem;
+}
+@media (max-width: 700px) {
+  .content-page[data-page="about"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content-page[data-page="about"] > :is(#vision, #mission) {
+    grid-column: 1 / -1;
+  }
+  .content-page[data-page="about"] > #mission {
+    margin-top: 0;
+    border-inline-start: 0;
+    border-block-start: 0;
+  }
+  .content-page[data-page="about"] > #values .content-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Long institutional articles: clear section labels and a readable text column. */
+.content-page:is([data-page="our-work"], [data-page="research"]) > section {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.content-page:is([data-page="our-work"], [data-page="research"]) > section > h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  overflow-wrap: break-word;
+}
+.content-page:is([data-page="our-work"], [data-page="research"]) .content-section-body {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .content-page:is([data-page="our-work"], [data-page="research"]) > section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .content-page:is([data-page="our-work"], [data-page="research"]) .content-section-body > :first-child {
+    margin-top: 0;
+  }
+}

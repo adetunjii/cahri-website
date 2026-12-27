@@ -1,19 +1,18 @@
 import type { Area, Fact, FooterColumn, LinkItem, ResearchStep, Stat, StepStatus } from '@/types';
 
-export const SITE_URL = 'https://cahri.vercel.app';
-const site = (path: string) => `${SITE_URL}/${path}`;
+const site = (path: string) => '/' + path.replace(/([#?]|$)/, '/$1');
 
 export const navLinks: LinkItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Our work', href: '#work' },
-  { label: 'Research', href: '#research' },
-  { label: 'Contact', href: '#partner' },
+  { label: 'About', href: site('about') },
+  { label: 'Our work', href: site('our-work') },
+  { label: 'Research', href: site('research') },
+  { label: 'Contact', href: site('contact') },
 ];
 
 export const hero = {
   plain: ['African-led', 'research', 'for'],
   accent: ['stronger', 'health', 'systems.'],
-  lede: 'CAHRI connects health research with the decisions that shape care. We generate useful evidence and support better policy and practice across Africa.',
+  lede: 'The Centre for Advanced Health Research and Innovation (CAHRI) connects health research with the decisions that shape care. We generate useful evidence and support better policy and practice across Africa.',
 };
 
 export const intro = {
@@ -47,11 +46,11 @@ export const research = {
     { label: 'Aim', value: 'Evidence that can inform stewardship and practice' },
   ] satisfies Fact[],
   steps: [
-    { title: 'Protocol', summary: 'Questions and methods agreed.', status: 'complete' },
-    { title: 'Search', summary: 'Databases searched for studies.', status: 'complete' },
-    { title: 'Screening', summary: 'Reviewers check each study against our criteria.', status: 'active' },
-    { title: 'Extraction', summary: 'Key results pulled from included studies.', status: 'upcoming' },
-    { title: 'Report', summary: 'Findings shared with partners.', status: 'upcoming' },
+    { title: 'Protocol', summary: 'Questions and methods agreed.', detail: 'The review question, eligible review designs and methods for searching, assessing and summarising the evidence were defined before screening.', status: 'complete' },
+    { title: 'Search', summary: 'Databases searched for existing reviews.', detail: 'We searched multiple databases for existing reviews of interventions addressing antimicrobial resistance and brought the records together for screening.', status: 'complete' },
+    { title: 'Screening', summary: 'Reviewers check each record against our eligibility criteria.', detail: 'Titles and abstracts are assessed first. Potentially relevant reviews are then assessed in full text before an inclusion decision is made.', status: 'active' },
+    { title: 'Extraction', summary: 'Information will be extracted from eligible reviews.', detail: 'The team will record the interventions, settings, outcomes and limitations of included reviews and assess their methodological quality.', status: 'upcoming' },
+    { title: 'Report', summary: 'Findings will be synthesised and shared.', detail: 'We plan to summarise the evidence, explain its limitations and identify research gaps and implications for policy and practice.', status: 'upcoming' },
   ] satisfies ResearchStep[],
 };
 
@@ -71,12 +70,12 @@ export const audienceHref = (name: string) => site(`contact?topic=${name.toLower
 
 export const footer = {
   blurb: 'CAHRI is an African-led health research organisation connecting evidence, research capacity and health-system decision-making.',
-  location: 'Lagos, Nigeria',
+  location: 'Nigeria',
   columns: [
     { title: 'Quick links', links: [
       { label: 'About', href: site('about') }, { label: 'Our work', href: site('our-work') },
       { label: 'Research', href: site('research') }, { label: 'Insights', href: site('insights') },
-      { label: 'Contact', href: site('contact') }, { label: 'Privacy notice', href: site('privacy-notice') },
+      { label: 'Contact', href: site('contact') }, { label: 'Privacy information', href: site('privacy-notice') },
     ] },
     { title: 'Explore', links: [
       { label: 'Learning and opportunities', href: site('learning-and-opportunities') },
@@ -84,9 +83,9 @@ export const footer = {
       { label: 'Partner with us', href: site('partner') },
     ] },
     { title: 'Get in touch', links: [
-      { label: 'Enquiry form', href: site('contact#enquiry-form') }, { label: 'Contact', href: site('contact') },
+      { label: 'Contact', href: site('contact') },
       { label: 'cahri.research@gmail.com', href: 'mailto:cahri.research@gmail.com' },
     ] },
   ] satisfies FooterColumn[],
-  socials: ['LinkedIn', 'X', 'Facebook', 'Instagram'].map((label) => ({ label, href: '#' })) satisfies LinkItem[],
+  socials: [] as LinkItem[],
 };
