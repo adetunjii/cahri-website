@@ -50,6 +50,6 @@
 }
 
 .who a:hover,.who a:focus-visible{
-  background:var(--lime);
-  color:var(--navy);
+  background:var(--accent-soft);
+  color:var(--on-accent-soft);
 }

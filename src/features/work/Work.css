@@ -31,7 +31,7 @@
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(135deg,var(--purple),var(--violet));
+  background:var(--hover-surface);
   opacity:0;
   transition:opacity .35s;
 }
@@ -45,7 +45,7 @@
 }
 
 .tile:hover,.tile:focus-visible{
-  color:#fff;
+  color:var(--on-hover);
   transform:translateY(-4px);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .tile:hover p,.tile:focus-visible p{
-  color:rgba(255,255,255,.88);
+  color:var(--on-hover);
 }
 
 .tile .more{
@@ -80,8 +80,8 @@
   width:2rem;
   height:2rem;
   border-radius:50%;
-  background:var(--lime);
-  color:var(--navy);
+  background:var(--accent-soft);
+  color:var(--on-accent-soft);
   font-style:normal;
   transition:transform .3s;
 }

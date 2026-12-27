@@ -28,14 +28,36 @@ export function ContentPage({ slug }: { slug: string }) {
     'learning-and-opportunities': 'Learning and opportunities',
   };
   return (
-    <main className="content-page sec">
+    <main className="content-page sec" data-page={slug}>
       <a className="content-home" href="/">Home</a>
       <h1>{page.title}</h1>
       <p className="content-lede">{page.intro}</p>
       {page.sections.map(section => (
         <section key={section.heading} id={section.id}>
           <h2>{section.heading}</h2>
-          {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <div className="content-section-body">
+            {section.details && (
+              <dl className="content-details">
+                {section.details.map(detail => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {section.items && (
+              <ul className="content-list">
+                {section.items.map(item => (
+                  <li key={item.label ?? item.text}>
+                    {item.label && <><strong>{item.label}:</strong>{' '}</>}
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       ))}
       {page.links && <div className="content-actions">

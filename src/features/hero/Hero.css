@@ -15,10 +15,7 @@ h1{
 
 h1 em{
   font-style:normal;
-  background:linear-gradient(100deg,var(--purple),var(--violet));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  color:var(--accent);
 }
 
 .lede{
@@ -48,13 +45,9 @@ h1 em{
 .w.g{
   padding-bottom:.14em;
   margin-bottom:-.14em;
-  background:linear-gradient(100deg,var(--purple),var(--violet),#B07CF0,var(--violet),var(--purple));
-  background-size:200% 100%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards,shimmer 6s linear infinite;
-  animation-delay:calc(var(--i)*80ms),0s;
+  color:var(--accent);
+  animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay:calc(var(--i)*80ms);
 }
 
 .lede{

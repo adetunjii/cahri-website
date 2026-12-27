@@ -3,7 +3,9 @@ import type { LinkItem } from '@/types';
 export interface ContentSection {
   heading: string;
   id?: string;
-  paragraphs: string[];
+  paragraphs?: string[];
+  items?: { label?: string; text: string }[];
+  details?: { label: string; text: string }[];
 }
 
 export interface ContentPage {
@@ -29,35 +31,38 @@ export const pages: Record<string, ContentPage> = {
       },
       {
         heading: 'Our vision',
+        id: 'vision',
         paragraphs: [
           'An Africa where locally generated evidence informs stronger, more equitable health systems and better health outcomes for all.',
         ],
       },
       {
         heading: 'Our mission',
+        id: 'mission',
         paragraphs: [
           'To generate and translate high-quality health evidence, strengthen research capacity and support evidence-informed health policies, programmes and practices across Africa.',
         ],
       },
       {
         heading: 'Our strategic objectives',
-        paragraphs: [
-          'Generate rigorous and locally relevant evidence addressing priority health challenges.',
-          'Promote the translation of research findings into health policy and practice.',
-          'Develop research capacity among emerging African researchers and health professionals.',
-          'Foster interdisciplinary and equitable research partnerships.',
-          'Support evidence-informed innovation and health-system improvement.',
+        items: [
+          { text: 'Generate rigorous and locally relevant evidence addressing priority health challenges.' },
+          { text: 'Promote the translation of research findings into health policy and practice.' },
+          { text: 'Develop research capacity among emerging African researchers and health professionals.' },
+          { text: 'Foster interdisciplinary and equitable research partnerships.' },
+          { text: 'Support evidence-informed innovation and health-system improvement.' },
         ],
       },
       {
         heading: 'Our values',
-        paragraphs: [
-          'Scientific integrity: Rigorous methods, transparency, ethical conduct and responsible research.',
-          'African leadership: Research priorities and solutions shaped by African expertise and contexts.',
-          'Equity: Attention to underserved populations and avoidable health inequalities.',
-          'Collaboration: Meaningful partnerships across disciplines, institutions and sectors.',
-          'Practical impact: Research that contributes to policy, practice and health-system improvement.',
-          'Continuous learning: Building knowledge and refining approaches through evidence and reflection.',
+        id: 'values',
+        items: [
+          { label: 'Scientific integrity', text: 'Rigorous methods, transparency, ethical conduct and responsible research.' },
+          { label: 'African leadership', text: 'Research priorities and solutions shaped by African expertise and contexts.' },
+          { label: 'Equity', text: 'Attention to underserved populations and avoidable health inequalities.' },
+          { label: 'Collaboration', text: 'Meaningful partnerships across disciplines, institutions and sectors.' },
+          { label: 'Practical impact', text: 'Research that contributes to policy, practice and health-system improvement.' },
+          { label: 'Continuous learning', text: 'Building knowledge and refining approaches through evidence and reflection.' },
         ],
       },
     ],
@@ -165,12 +170,12 @@ export const pages: Record<string, ContentPage> = {
       },
       {
         heading: 'Cross-cutting research priorities',
-        paragraphs: [
-          'Health systems strengthening: Understanding how health services, institutions, financing, workforce capacity and governance influence the delivery of effective and equitable healthcare.',
-          'Implementation science: Investigating how evidence-informed interventions can be introduced, adapted, evaluated and sustained within real-world health systems.',
-          'Health equity: Examining avoidable differences in health outcomes, access to services and the experiences of underserved populations.',
-          'Evidence synthesis and research methodology: Bringing together existing knowledge, identifying evidence gaps and strengthening the methodological foundations of health research.',
-          'Behavioural and social science: Understanding the individual, organisational, social and institutional factors that influence health behaviour, healthcare delivery and policy implementation.',
+        items: [
+          { label: 'Health systems strengthening', text: 'Understanding how health services, institutions, financing, workforce capacity and governance influence the delivery of effective and equitable healthcare.' },
+          { label: 'Implementation science', text: 'Investigating how evidence-informed interventions can be introduced, adapted, evaluated and sustained within real-world health systems.' },
+          { label: 'Health equity', text: 'Examining avoidable differences in health outcomes, access to services and the experiences of underserved populations.' },
+          { label: 'Evidence synthesis and research methodology', text: 'Bringing together existing knowledge, identifying evidence gaps and strengthening the methodological foundations of health research.' },
+          { label: 'Behavioural and social science', text: 'Understanding the individual, organisational, social and institutional factors that influence health behaviour, healthcare delivery and policy implementation.' },
         ],
       },
       {
@@ -207,10 +212,12 @@ export const pages: Record<string, ContentPage> = {
       {
         heading: 'Interventions addressing antimicrobial resistance in Africa: An umbrella review',
         id: 'amr-review',
+        details: [
+          { label: 'Research theme', text: 'Infectious diseases, antimicrobial resistance and medicines security.' },
+          { label: 'Study design', text: 'Umbrella review of existing research reviews.' },
+          { label: 'Project status', text: 'Literature screening underway.' },
+        ],
         paragraphs: [
-          'Research theme: Infectious diseases, antimicrobial resistance and medicines security.',
-          'Study design: Umbrella review of existing research reviews.',
-          'Project status: Literature screening underway.',
           'Antimicrobial resistance presents a significant challenge to health systems across Africa. Although a growing body of research examines interventions addressing antimicrobial resistance, the available evidence is distributed across different settings, populations and intervention approaches.',
           'This project aims to bring together evidence from existing reviews to understand the range of interventions that have been studied, assess the available evidence and identify important gaps in research and implementation.',
           'The review considers interventions relevant to antimicrobial stewardship, infection prevention and control, surveillance, diagnostics, policy and other approaches to addressing antimicrobial resistance.',
@@ -218,12 +225,12 @@ export const pages: Record<string, ContentPage> = {
       },
       {
         heading: 'Research objectives',
-        paragraphs: [
-          'Identify and characterise existing reviews of interventions addressing antimicrobial resistance in Africa.',
-          'Examine the intervention approaches, populations, healthcare settings and outcomes represented in the available evidence.',
-          'Assess the methodological quality and limitations of the existing reviews.',
-          'Identify evidence gaps and opportunities for future research, policy development and implementation.',
-          'Consider the implications of the available evidence for African health systems and antimicrobial resistance priorities.',
+        items: [
+          { text: 'Identify and characterise existing reviews of interventions addressing antimicrobial resistance in Africa.' },
+          { text: 'Examine the intervention approaches, populations, healthcare settings and outcomes represented in the available evidence.' },
+          { text: 'Assess the methodological quality and limitations of the existing reviews.' },
+          { text: 'Identify evidence gaps and opportunities for future research, policy development and implementation.' },
+          { text: 'Consider the implications of the available evidence for African health systems and antimicrobial resistance priorities.' },
         ],
       },
       {
@@ -236,10 +243,10 @@ export const pages: Record<string, ContentPage> = {
       },
       {
         heading: 'Expected research outputs',
-        paragraphs: [
-          'A scientific manuscript reporting the findings of the umbrella review.',
-          'A synthesis of evidence gaps and priorities for future antimicrobial resistance research in Africa.',
-          'Accessible research summaries and policy-relevant outputs for healthcare professionals, researchers and decision-makers.',
+        items: [
+          { text: 'A scientific manuscript reporting the findings of the umbrella review.' },
+          { text: 'A synthesis of evidence gaps and priorities for future antimicrobial resistance research in Africa.' },
+          { text: 'Accessible research summaries and policy-relevant outputs for healthcare professionals, researchers and decision-makers.' },
         ],
       },
       {
@@ -465,13 +472,13 @@ export const pages: Record<string, ContentPage> = {
       },
       {
         heading: 'Our partnership principles',
-        paragraphs: [
-          'African leadership: Supporting meaningful African participation in research leadership, priority-setting and decision-making.',
-          'Shared purpose: Developing collaborations around clearly defined objectives and mutual interests.',
-          'Equity and mutual benefit: Promoting fair distribution of responsibilities, resources, opportunities and research recognition.',
-          'Scientific integrity: Maintaining methodological rigour, transparency and ethical research practices.',
-          'Responsible data governance: Agreeing appropriate arrangements for data access, ownership, confidentiality and use.',
-          'Sustainability: Building relationships that contribute to long-term research capacity and institutional development.',
+        items: [
+          { label: 'African leadership', text: 'Supporting meaningful African participation in research leadership, priority-setting and decision-making.' },
+          { label: 'Shared purpose', text: 'Developing collaborations around clearly defined objectives and mutual interests.' },
+          { label: 'Equity and mutual benefit', text: 'Promoting fair distribution of responsibilities, resources, opportunities and research recognition.' },
+          { label: 'Scientific integrity', text: 'Maintaining methodological rigour, transparency and ethical research practices.' },
+          { label: 'Responsible data governance', text: 'Agreeing appropriate arrangements for data access, ownership, confidentiality and use.' },
+          { label: 'Sustainability', text: 'Building relationships that contribute to long-term research capacity and institutional development.' },
         ],
       },
       {
