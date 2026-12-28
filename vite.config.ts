@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from 'node:url';
 export default defineConfig({
   build: { rollupOptions: { input: [fileURLToPath(new URL('./index.html', import.meta.url)),
     fileURLToPath(new URL('./about/index.html', import.meta.url)),
+    fileURLToPath(new URL('./leadership/index.html', import.meta.url)),
     fileURLToPath(new URL('./our-work/index.html', import.meta.url)),
     fileURLToPath(new URL('./research/index.html', import.meta.url)),
     fileURLToPath(new URL('./research-and-projects/index.html', import.meta.url)),

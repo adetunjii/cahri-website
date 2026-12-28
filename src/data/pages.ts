@@ -69,6 +69,10 @@ export const pages: Record<string, ContentPage> = {
     ],
     links: [
       {
+        label: 'Meet our leadership',
+        href: '/leadership/',
+      },
+      {
         label: 'Explore our work',
         href: '/our-work/',
       },

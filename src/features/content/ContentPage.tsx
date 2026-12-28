@@ -29,7 +29,6 @@ export function ContentPage({ slug }: { slug: string }) {
   };
   return (
     <main className="content-page sec" data-page={slug}>
-      <a className="content-home" href="/">Home</a>
       <h1>{page.title}</h1>
       <p className="content-lede">{page.intro}</p>
       {page.sections.map(section => (
