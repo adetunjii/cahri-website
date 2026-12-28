@@ -93,6 +93,7 @@ export const footer = {
   columns: [
     { title: 'CAHRI', links: [
       { label: 'About us', href: site('about') },
+      { label: 'Leadership', href: site('leadership') },
       { label: 'Our work', href: site('our-work') },
       { label: 'Partner with us', href: site('partner') },
     ] },

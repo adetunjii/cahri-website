@@ -6,6 +6,7 @@ import { Work } from '@/features/work/Work';
 import { Research } from '@/features/research/Research';
 import { Partner } from '@/features/partner/Partner';
 
+import { LeadershipPage } from '@/features/leadership/LeadershipPage';
 import { ContentPage } from '@/features/content/ContentPage';
 
 export default function App() {
@@ -13,7 +14,7 @@ export default function App() {
   if (slug && slug !== 'index.html') return (
     <div className="wrap">
       <Header />
-      <ContentPage slug={slug} />
+      {slug === 'leadership' ? <LeadershipPage /> : <ContentPage slug={slug} />}
       <Footer />
     </div>
   );
