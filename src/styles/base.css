@@ -51,3 +51,24 @@ h2{
     scroll-behavior:auto;
   }
 }
+/* CAHRI logo — dark mode adaptation */
+
+:root[data-theme="dark"] :is(.logo, .f-logo) {
+  background: transparent;
+  mix-blend-mode: screen;
+}
+
+:root[data-theme="dark"] :is(.logo, .f-logo) img {
+  filter: invert(1) hue-rotate(180deg) contrast(1.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.logo, .f-logo) {
+    background: transparent;
+    mix-blend-mode: screen;
+  }
+
+  :root:not([data-theme]) :is(.logo, .f-logo) img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.12);
+  }
+}
