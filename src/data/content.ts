@@ -21,7 +21,7 @@ export const intro = {
   title: 'Evidence that can inform action',
   body: 'Health research is most useful when it addresses the questions facing communities, practitioners and decision-makers. Our purpose is to strengthen that connection: asking relevant questions, producing credible evidence and making findings easier to understand and use.',
   pathways: [
-    { label: 'Research priorities', href: site('research'), description: 'Infectious diseases, long-term conditions and healthy ageing.' },
+    { label: 'Research priorities', href: site('research'), description: 'Primary healthcare and equity; infectious diseases, AMR and medicines security; women’s, children’s and adolescent health; long-term conditions and life-course health.' },
     { label: 'Research and projects', href: site('research-and-projects'), description: 'Explore ongoing and proposed studies in our research portfolio.' },
     { label: 'Learning and opportunities', href: site('learning-and-opportunities'), description: 'Explore research participation, mentorship and future training.' },
   ] satisfies (LinkItem & { description: string })[],
