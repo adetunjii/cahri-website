@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { leaders } from '@/data/leadership';
+import { leadershipLinks } from '@/data/leadershipLinks';
 import './LeadershipPage.css';
 
 export function LeadershipPage() {
@@ -33,6 +34,17 @@ export function LeadershipPage() {
             <div className="leadership-biography">
               {leader.biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
+            {leadershipLinks[leader.id]?.length > 0 && (
+              <ul className="leadership-links" aria-label={leader.name + ' professional links'}>
+                {leadershipLinks[leader.id].map(link => (
+                  <li key={link.href}>
+                    <a href={link.href} aria-label={link.label + ' – ' + leader.name}>
+                      {link.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         ))}
       </div>
