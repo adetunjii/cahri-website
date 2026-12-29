@@ -18,7 +18,7 @@ export const leaders: Leader[] = [
     id: 'damilola-olaoye',
     portrait: damilolaPortrait,
     name: 'Olaoye Damilola Quazeem',
-    role: 'Founder and Executive Director',
+    role: 'Founder and Strategic Lead',
     biography: [
       'Damilola is a pharmacist, global health researcher and PhD candidate in Population Health Sciences at the University of Bristol Medical School, funded by the National Institute for Health and Care Research (NIHR). He holds an MSc in Clinical Oncology from the University of Birmingham, where he was a Commonwealth Shared Scholar.',
 
@@ -31,7 +31,7 @@ export const leaders: Leader[] = [
     id: 'timileyin-oni',
     portrait: timileyinPortrait,
     name: 'Timileyin Omolayo Oni',
-    role: 'Director · Digital Health and Innovation',
+    role: 'Lead, Digital Health and Innovation',
     biography: [
       'Timileyin is a pharmacist, health informatics professional and founder of DigitalShift Health Innovation. She holds a Master of Health Informatics from the University of Toronto and a Bachelor of Pharmacy from the University of Ibadan.',
       'She works as a Project Lead in Canada’s healthcare sector, driving large-scale digital health initiatives. Her experience spans artificial intelligence, clinical informatics, digital transformation, product development and healthcare innovation. At CAHRI, she leads digital health strategy and the exploration of technology-enabled solutions for research and health-system strengthening.',
@@ -41,7 +41,7 @@ export const leaders: Leader[] = [
     id: 'esther-ilesanmi-ajisafe',
     portrait: estherPortrait,
     name: 'Esther Ilesanmi-Ajisafe',
-    role: 'Director · Programmes and Implementation',
+    role: 'Lead, Programmes and Implementation',
     biography: [
       'Esther is a Senior Clinical Research Nurse at an NIHR Clinical Research Facility in England. A Commonwealth Scholar, she holds an MSc in Global Health from the Liverpool School of Tropical Medicine. Her experience includes programme planning and implementation, grant acquisition and management, and clinical research.',
       'Her research interests include infectious diseases, antimicrobial resistance, antimicrobial stewardship, infection prevention and control, and implementation science. She has received competitive research funding and has over 15 peer-reviewed publications. At CAHRI, she leads programme development, implementation and the translation of research into practice.',
@@ -51,7 +51,7 @@ export const leaders: Leader[] = [
     id: 'kehinde-adeniji',
     portrait: kehindePortrait,
     name: 'Kehinde Oluwaseyi Adeniji',
-    role: 'Director · Partnerships and Resource Mobilisation',
+    role: 'Lead, Partnerships and Resource Mobilisation',
     biography: [
       'Kehinde is a neurobiologist and Lecturer in Anatomy at Babcock University. She holds a BSc from Olabisi Onabanjo University and an MSc from the University of Ibadan, where she is pursuing a PhD in Neurobiology. Her research explores sleep and circadian biology, cognitive function, brain health and evidence synthesis.',
       'At CAHRI, she leads partnership development, funding opportunity identification and collaborative research proposals. She is passionate about academic mentorship, scientific communication and strengthening research capacity among emerging African researchers.',
@@ -62,7 +62,7 @@ export const leaders: Leader[] = [
     id: 'bisoye-durojaye',
     portrait: bisoyePortrait,
     name: 'Bisoye Durojaye',
-    role: 'Director · Research Design and Methodology',
+    role: 'Lead, Research Design and Methodology',
     biography: [
       'Bisoye is a pharmacist, clinical drug development researcher and Research Co-Lead at ACES Africa. She graduated with distinction in Pharmacy from the University of Ilorin and is pursuing an MSc in Clinical Drug Development at University College London, supported by competitive scholarships.',
       'She has several peer-reviewed publications and is a recipient of funding from the African Global Mental Health Institute. Her research interests include drug discovery and development, translational research and health challenges in low- and middle-income countries. At CAHRI, she leads research design, methodological development and scientific quality assurance.',
