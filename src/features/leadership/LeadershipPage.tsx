@@ -13,7 +13,7 @@ export function LeadershipPage() {
       <a className="leadership-back" href="/about/">About CAHRI</a>
       <h1>Our leadership</h1>
       <p className="leadership-intro">
-        CAHRI’s directors bring together expertise in health research, clinical practice,
+        CAHRI’s leadership team brings together expertise in health research, clinical practice,
         programme implementation, digital health and institutional development. Together,
         they guide our work to strengthen African-led research and the use of evidence in health policy and practice.
       </p>
