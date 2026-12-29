@@ -12,23 +12,27 @@ import { ContentPage } from '@/features/content/ContentPage';
 export default function App() {
   const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
   if (slug && slug !== 'index.html') return (
-    <div className="wrap">
-      <Header />
-      {slug === 'leadership' ? <LeadershipPage /> : <ContentPage slug={slug} />}
+    <>
+      <div className="wrap">
+        <Header />
+        {slug === 'leadership' ? <LeadershipPage /> : <ContentPage slug={slug} />}
+      </div>
       <Footer />
-    </div>
+    </>
   );
   return (
-    <div className="wrap">
-      <Header />
-      <Hero />
-      <main>
-        <Intro />
-        <Work />
-        <Research />
-        <Partner />
-      </main>
+    <>
+      <div className="wrap">
+        <Header />
+        <Hero />
+        <main>
+          <Intro />
+          <Work />
+          <Research />
+          <Partner />
+        </main>
+      </div>
       <Footer />
-    </div>
+    </>
   );
 }

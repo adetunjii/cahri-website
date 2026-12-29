@@ -1,7 +1,13 @@
 .site-footer {
-  background: var(--tint);
+  /* A full-bleed institutional footer in both display modes. */
+  --ink: #EAF2F1;
+  --mute: #ADBFBE;
+  --line: #37555B;
+  --accent: #82C9B8;
+  --focus: #82C9B8;
+  background: #1A343C;
   border-top: 3px solid var(--accent);
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
   color: var(--mute);
   font-size: .95rem;
 }
@@ -18,7 +24,8 @@
 
 .f-logo {
   display: inline-flex;
-  background: #fff;
+  background: transparent;
+  mix-blend-mode: screen;
   padding: .25rem;
   border-radius: 4px;
 }
@@ -26,6 +33,7 @@
 .f-logo img {
   display: block;
   height: 58px;
+  filter: invert(1) hue-rotate(180deg) contrast(1.12);
   width: auto;
 }
 
