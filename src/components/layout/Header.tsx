@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { navLinks } from '@/data/content';
 import { cx } from '@/utils/cx';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/cahri_logo.png';
 import './Header.css';
 
 const DESKTOP = '(min-width: 1051px)';
